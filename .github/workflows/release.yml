@@ -18,8 +18,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: "${{ github.ref_name }} — Capcom vs. SNK 2 Fighter Packs (84 Characters — 32px & 64px)"
+          name: "${{ github.ref_name }} — Capcom vs. SNK 2 Fighter Packs (ESP32 .fgt & Raspberry Pi .fgt.gz)"
           files: |
-            fighters_32.zip
-            fighters_64.zip
+            fighters_32_esp32.zip
+            fighters_64_esp32.zip
+            fighters_32_rpi.zip
+            fighters_64_rpi.zip
           make_latest: true

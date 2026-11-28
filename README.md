@@ -1,29 +1,30 @@
-# ArcadeMatrix — Ready-to-Use SD Card Fighter Packs (`.fgt`)
+# ArcadeMatrix — Ready-to-Use SD Card Fighter Packs (`.fgt` & `.fgt.gz`)
 
 🇬🇧 English | 🇫🇷 [Français](README_FR.md) | 🇪🇸 [Español](README_ES.md)
 
-Optional pre-extracted MUGEN fighter sprite packs (`.fgt` RGB565 + `index.txt` & `index.json` virtual-ground manifests) ready to drop onto your **ArcadeMatrix ESP32** (`SD:/`) or **ArcadeMatrix Raspberry Pi** (`DATA:/`) MicroSD card — **no Python setup or manual extraction required**.
+Optional pre-extracted **Capcom vs. SNK 2** MUGEN fighter sprite packs (84 fighters with virtual-ground alignment), tailored specifically for **ESP32 / ESP32-S3** (raw `.fgt` for zero-overhead streaming) and **Raspberry Pi** (`--compress` `.fgt.gz` saving **~95% disk space** on the `DATA` partition) — **no Python setup required**.
 
 ---
 
-## ⬇️ Direct Downloads
+## ⚡ 1. ESP32 / ESP32-S3 Packs (Uncompressed `.fgt` + `index.txt`)
 
-| Archive | Target Matrix Height / Orientation | Compatible Hardware | Direct Download |
+| Archive | Target Matrix | Size on SD | Direct Download |
 | :--- | :--- | :--- | :--- |
-| **`fighters_32.zip`** | **32px-tall** panels (`64×32`, `128×32`) & **TATE vertical** (`32×128`, `64×128`) | Classic ESP32, ESP32-S3 & Raspberry Pi | **[⬇️ Download `fighters_32.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_32.zip)** |
-| **`fighters_64.zip`** | **64px-tall HD** panels (`128×64`, `256×64`) | ESP32-S3 (with PSRAM) & Raspberry Pi | **[⬇️ Download `fighters_64.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_64.zip)** |
+| **`fighters_32_esp32.zip`** | **32px-tall** (`64×32`, `128×32`) & **TATE** (`32×128`, `64×128`) — Classic ESP32 & ESP32-S3 | `49 MB` (`.fgt`) | **[⬇️ Download `fighters_32_esp32.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_32_esp32.zip)** |
+| **`fighters_64_esp32.zip`** | **64px-tall HD** (`128×64`, `256×64`) — ESP32-S3 (with PSRAM) | `315 MB` (`.fgt`) | **[⬇️ Download `fighters_64_esp32.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_64_esp32.zip)** |
 
-Each archive includes both **`index.txt`** (used by ESP32 [`FighterEngine`](https://github.com/red77290/ArcadeMatrix)) and **`index.json`** (used by Raspberry Pi [`FighterEngine`](https://github.com/red77290/ArcadeMatrix_RPI)), with uncompressed `.fgt` streams compatible with both platforms out of the box.
+- **Installation**: Extract directly to the root of your `FAT32` / `exFAT` MicroSD card (`SD:/fighters_32/index.txt` or `SD:/fighters_64/index.txt`).
 
 ---
 
-## 💾 Installation on MicroSD Card
+## 🍓 2. Raspberry Pi Packs (Compressed `.fgt.gz` + `index.json`)
 
-1. Download **`fighters_32.zip`** and/or **`fighters_64.zip`** depending on your HUB75 panel size.
-2. Extract the archive **directly to the root** of your card:
-   - **ESP32 / ESP32-S3 (`FAT32` / `exFAT` SD Card)**: verify that `SD:/fighters_32/index.txt` (or `SD:/fighters_64/index.txt`) exists.
-   - **Raspberry Pi (`DATA` exFAT USB partition)**: verify that `DATA:/fighters_32/index.json` (or `DATA:/fighters_64/index.json`) exists.
-3. Reinsert the MicroSD card and enable the **Fighter** overlay in the ArcadeMatrix Web UI!
+| Archive | Target Matrix | Size on `DATA` | Direct Download |
+| :--- | :--- | :--- | :--- |
+| **`fighters_32_rpi.zip`** | **32px-tall** (`64×32`, `128×32`) & **TATE** (`32×128`, `64×128`) — Raspberry Pi | **`4.8 MB`** (`.fgt.gz`) | **[⬇️ Download `fighters_32_rpi.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_32_rpi.zip)** |
+| **`fighters_64_rpi.zip`** | **64px-tall HD** (`128×64`, `256×64`) — Raspberry Pi | **`13 MB`** (`.fgt.gz`) | **[⬇️ Download `fighters_64_rpi.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_64_rpi.zip)** |
+
+- **Installation**: Extract directly to the root of your **`DATA`** USB partition (`DATA:/fighters_32/index.json` or `DATA:/fighters_64/index.json`). Individual sprites remain compressed as `.fgt.gz` on disk and are decompressed on the fly in RAM by the Rust `FighterEngine`.
 
 ---
 

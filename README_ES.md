@@ -1,29 +1,30 @@
-# ArcadeMatrix — Paquetes de Luchadores Listos para Tarjeta SD (`.fgt`)
+# ArcadeMatrix — Paquetes de Luchadores Listos para Tarjeta SD (`.fgt` y `.fgt.gz`)
 
 🇬🇧 [English](README.md) | 🇫🇷 [Français](README_FR.md) | 🇪🇸 Español
 
-Paquetes opcionales de sprites MUGEN preextraídos (`.fgt` RGB565 + manifiestos `index.txt` e `index.json` con suelo virtual), listos para copiar en la tarjeta MicroSD de tu **ArcadeMatrix ESP32** (`SD:/`) o **ArcadeMatrix Raspberry Pi** (`DATA:/`) — **sin necesidad de instalar Python ni extraerlos manualmente**.
+Paquetes opcionales de sprites MUGEN **Capcom vs. SNK 2** preextraídos (84 luchadores con alineación de suelo virtual), adaptados específicamente para **ESP32 / ESP32-S3** (`.fgt` sin comprimir para lectura directa) y **Raspberry Pi** (`.fgt.gz` con `--compress`, ahorrando un **~95 % de espacio** en la partición `DATA`) — **sin necesidad de Python**.
 
 ---
 
-## ⬇️ Descargas Directas
+## ⚡ 1. Paquetes ESP32 / ESP32-S3 (`.fgt` sin comprimir + `index.txt`)
 
-| Archivo | Altura de Panel / Orientación | Hardware Compatible | Descarga Directa |
+| Archivo | Paneles Objetivo | Tamaño en SD | Descarga Directa |
 | :--- | :--- | :--- | :--- |
-| **`fighters_32.zip`** | Paneles de **32px de alto** (`64×32`, `128×32`) y **TATE vertical** (`32×128`, `64×128`) | ESP32 Estándar, ESP32-S3 y Raspberry Pi | **[⬇️ Descargar `fighters_32.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_32.zip)** |
-| **`fighters_64.zip`** | Paneles **64px HD** (`128×64`, `256×64`) | ESP32-S3 (con PSRAM) y Raspberry Pi | **[⬇️ Descargar `fighters_64.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_64.zip)** |
+| **`fighters_32_esp32.zip`** | **32px de alto** (`64×32`, `128×32`) y **TATE** (`32×128`, `64×128`) — ESP32 Estándar y ESP32-S3 | `49 MB` (`.fgt`) | **[⬇️ Descargar `fighters_32_esp32.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_32_esp32.zip)** |
+| **`fighters_64_esp32.zip`** | **64px HD** (`128×64`, `256×64`) — ESP32-S3 (con PSRAM) | `315 MB` (`.fgt`) | **[⬇️ Descargar `fighters_64_esp32.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_64_esp32.zip)** |
 
-Cada paquete incluye tanto **`index.txt`** (usado por ESP32 [`FighterEngine`](https://github.com/red77290/ArcadeMatrix)) como **`index.json`** (usado por Raspberry Pi [`FighterEngine`](https://github.com/red77290/ArcadeMatrix_RPI)), con archivos `.fgt` compatibles directamente con ambas plataformas.
+- **Instalación**: Descomprime directamente en la raíz de tu tarjeta MicroSD `FAT32` / `exFAT` (`SD:/fighters_32/index.txt` o `SD:/fighters_64/index.txt`).
 
 ---
 
-## 💾 Instalación en la Tarjeta MicroSD
+## 🍓 2. Paquetes Raspberry Pi (`.fgt.gz` comprimidos + `index.json`)
 
-1. Descarga **`fighters_32.zip`** y/o **`fighters_64.zip`** según el tamaño de tu matriz HUB75.
-2. Descomprime el archivo **directamente en la raíz** de tu tarjeta:
-   - **ESP32 / ESP32-S3 (tarjeta SD `FAT32` / `exFAT`)**: comprueba que exista `SD:/fighters_32/index.txt` (o `SD:/fighters_64/index.txt`).
-   - **Raspberry Pi (partición USB `DATA` exFAT)**: comprueba que exista `DATA:/fighters_32/index.json` (o `DATA:/fighters_64/index.json`).
-3. Vuelve a insertar la MicroSD y activa el modo **Fighter** desde la interfaz Web de ArcadeMatrix.
+| Archivo | Paneles Objetivo | Tamaño en `DATA` | Descarga Directa |
+| :--- | :--- | :--- | :--- |
+| **`fighters_32_rpi.zip`** | **32px de alto** (`64×32`, `128×32`) y **TATE** (`32×128`, `64×128`) — Raspberry Pi | **`4,8 MB`** (`.fgt.gz`) | **[⬇️ Descargar `fighters_32_rpi.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_32_rpi.zip)** |
+| **`fighters_64_rpi.zip`** | **64px HD** (`128×64`, `256×64`) — Raspberry Pi | **`13 MB`** (`.fgt.gz`) | **[⬇️ Descargar `fighters_64_rpi.zip`](https://github.com/red77290/ArcadeMatrix-Assets/releases/latest/download/fighters_64_rpi.zip)** |
+
+- **Instalación**: Descomprime directamente en la raíz de la partición USB **`DATA`** (`DATA:/fighters_32/index.json` o `DATA:/fighters_64/index.json`). Los sprites permanecen comprimidos como `.fgt.gz` en la tarjeta SD y se descomprimen al vuelo en RAM.
 
 ---
 
